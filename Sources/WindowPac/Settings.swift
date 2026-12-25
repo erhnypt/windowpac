@@ -20,6 +20,28 @@ enum Settings {
         get { d.object(forKey: "batteryWidgetEnabled") as? Bool ?? true }
         set { d.set(newValue, forKey: "batteryWidgetEnabled") }
     }
+    /// Trackpad edge gestures: master switch, then one switch per function.
+    static var trackpadEdgesEnabled: Bool {
+        get { d.object(forKey: "trackpadEdgesEnabled") as? Bool ?? true }
+        set { d.set(newValue, forKey: "trackpadEdgesEnabled") }
+    }
+    static var trackpadVolume: Bool {
+        get { d.object(forKey: "trackpadVolume") as? Bool ?? true }
+        set { d.set(newValue, forKey: "trackpadVolume") }
+    }
+    static var trackpadBrightness: Bool {
+        get { d.object(forKey: "trackpadBrightness") as? Bool ?? true }
+        set { d.set(newValue, forKey: "trackpadBrightness") }
+    }
+    static var trackpadSeek: Bool {
+        get { d.object(forKey: "trackpadSeek") as? Bool ?? true }
+        set { d.set(newValue, forKey: "trackpadSeek") }
+    }
+    /// Width of the edge strips in millimetres.
+    static var trackpadStripWidth: Int {
+        get { min(max(d.object(forKey: "trackpadStripWidth") as? Int ?? 8, 4), 15) }
+        set { d.set(newValue, forKey: "trackpadStripWidth") }
+    }
     static var clipboardEnabled: Bool {
         get { d.object(forKey: "clipboardEnabled") as? Bool ?? true }
         set { d.set(newValue, forKey: "clipboardEnabled") }
