@@ -6,6 +6,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let menuBar = MenuBarManager()
     private lazy var monitor = HotKeyController(clipboard: clipboardPanel, menuBar: menuBar)
     private let battery = BatteryWidget()
+    private let trackpad = TrackpadEdges()
     private let settingsWindow = SettingsWindowController()
     private var statusItem: NSStatusItem!
     private var pollTimer: Timer?
@@ -31,9 +32,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         tick()
     }
 
+    func applicationWillTerminate(_ note: Notification) {
+        trackpad.stop()   // releases the pointer and turns the screen light back on
+    }
+
     private func applySettings() {
         monitor.reload()
         battery.apply()
+        trackpad.apply()
         ClipboardStore.shared.apply()
         menuBar.apply()
         rebuildMenu()
@@ -88,6 +94,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         bw.state = Settings.batteryWidgetEnabled ? .on : .off; bw.target = self
         m.addItem(bw)
 
+        let te = NSMenuItem(title: L.t("Trackpad edge gestures"), action: #selector(toggleTrackpad), keyEquivalent: "")
+        te.state = Settings.trackpadEdgesEnabled ? .on : .off; te.target = self
+        m.addItem(te)
+
         if Settings.menuBarEnabled {
             let mb = NSMenuItem(title: L.t("Hidden menu bar items…"), action: #selector(toggleMenuBar), keyEquivalent: "")
             mb.target = self
@@ -138,6 +148,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func toggleSwitcher() { Settings.switcherEnabled.toggle(); applySettings() }
     @objc private func toggleWindowless() { Settings.showWindowlessApps.toggle(); rebuildMenu() }
     @objc private func toggleBattery() { Settings.batteryWidgetEnabled.toggle(); applySettings() }
+    @objc private func toggleTrackpad() { Settings.trackpadEdgesEnabled.toggle(); applySettings() }
     @objc private func toggleClipboard() { Settings.clipboardEnabled.toggle(); applySettings() }
     @objc private func pickLanguage(_ item: NSMenuItem) {
         if let raw = item.representedObject as? String, let l = AppLanguage(rawValue: raw) { Settings.language = l }

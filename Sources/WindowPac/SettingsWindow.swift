@@ -303,6 +303,22 @@ private struct SettingsView: View {
                 Toggle(L.t("Alt-Tab: include apps without windows"),
                        isOn: flag({ Settings.showWindowlessApps }, { Settings.showWindowlessApps = $0 }))
             }
+            Section(L.t("Trackpad edges")) {
+                Toggle(L.t("Trackpad edge gestures"), isOn: flag({ Settings.trackpadEdgesEnabled }, { Settings.trackpadEdgesEnabled = $0 }))
+                Group {
+                    Toggle(L.t("Left / right edge: volume"), isOn: flag({ Settings.trackpadVolume }, { Settings.trackpadVolume = $0 }))
+                    Toggle(L.t("Top edge: brightness (hold: screen light off)"),
+                           isOn: flag({ Settings.trackpadBrightness }, { Settings.trackpadBrightness = $0 }))
+                    Toggle(L.t("Bottom edge: rewind / forward video"), isOn: flag({ Settings.trackpadSeek }, { Settings.trackpadSeek = $0 }))
+                    Stepper(L.f("Edge width: %d mm", Settings.trackpadStripWidth),
+                            value: Binding(get: { Settings.trackpadStripWidth },
+                                           set: { Settings.trackpadStripWidth = $0; refresh += 1; notifyChanged() }),
+                            in: 4...15)
+                }
+                .disabled(!Settings.trackpadEdgesEnabled)
+                Text(L.t("Slide one finger along an edge, starting right at it. After switching the light off, touch the trackpad to turn it back on. Video seeking presses the ← → keys in the front app."))
+                    .font(.caption).foregroundStyle(.secondary)
+            }
             Section(L.t("Clipboard history")) {
                 Toggle(L.t("Record copied text"), isOn: flag({ Settings.clipboardEnabled }, { Settings.clipboardEnabled = $0 }))
                 Toggle(L.t("Record images"), isOn: flag({ Settings.clipboardImages }, { Settings.clipboardImages = $0 }))

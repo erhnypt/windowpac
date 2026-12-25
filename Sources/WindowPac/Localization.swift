@@ -133,6 +133,19 @@ enum L {
         "Plugged in": "Prize takılı",
         "Case": "Kutu",
 
+        // Trackpad edges
+        "Trackpad edges": "Trackpad kenarları",
+        "Trackpad edge gestures": "Trackpad kenar hareketleri",
+        "Left / right edge: volume": "Sol / sağ kenar: ses",
+        "Top edge: brightness (hold: screen light off)": "Üst kenar: parlaklık (basılı tut: ekran ışığını kapat)",
+        "Bottom edge: rewind / forward video": "Alt kenar: videoyu geri / ileri al",
+        "Edge width: %d mm": "Kenar genişliği: %d mm",
+        "Slide one finger along an edge, starting right at it. After switching the light off, touch the trackpad to turn it back on. Video seeking presses the ← → keys in the front app.":
+            "Tek parmağını kenardan başlatıp kenar boyunca kaydır. Işığı kapattıktan sonra açmak için trackpad'e dokun. Video sarma, öndeki uygulamada ← → tuşlarına basar.",
+        "This output has no volume control": "Bu çıkışın ses ayarı yok",
+        "This display's brightness can't be changed": "Bu ekranın parlaklığı değiştirilemiyor",
+        "Click the video first": "Önce videoya tıkla",
+
         // Alt-Tab list
         "close window": "pencereyi kapat",
         "quit app": "uygulamadan çık",

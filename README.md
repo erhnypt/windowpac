@@ -56,6 +56,26 @@ back to a brief real click). The gap where an icon was stays, macOS offers no wa
 (Wi-Fi, battery, clock) can't be hidden this way. Hidden Bar's "huge status item pushes icons away" trick no longer
 works on current macOS.
 
+## Trackpad edge gestures
+
+Slide **one finger along an edge** of the trackpad (built-in or Magic Trackpad), starting right at that edge:
+
+| Edge | Action |
+|---|---|
+| Left / right, up / down | Volume |
+| Top, left / right | Brightness |
+| Top, hold still for about a second | Screen light off; touch the trackpad again to turn it back on |
+| Bottom, left / right | Rewind / fast-forward the video |
+
+The pointer stays put during a slide. Each function and the edge width (8 mm by default) can be changed in
+Settings → Features. Limits:
+
+- Seeking presses ← / → in the front app (⌥⌘ + arrows in VLC), so the player or video page must have the focus and
+  decides how far a step jumps. Nothing is sent while the cursor is in a text field.
+- Brightness works on the built-in and Apple displays only; volume needs an output device with a volume control.
+- Finger positions and brightness come from private macOS frameworks (MultitouchSupport, DisplayServices), as there is
+  no public API for either. A future macOS release could break them.
+
 ## Battery widget
 
 A small panel on the desktop (below windows, draggable, position remembered) shows the Mac's charge and
